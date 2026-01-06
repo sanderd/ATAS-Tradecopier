@@ -5,10 +5,10 @@ namespace sadnerd.io.ATAS.ProjectXApiClient;
 public record Order
 {
     [JsonPropertyName("id")]
-    public int Id { get; init; }
+    public long Id { get; init; }
 
     [JsonPropertyName("accountId")]
-    public int AccountId { get; init; }
+    public long AccountId { get; init; }
 
     [JsonPropertyName("contractId")]
     public string ContractId { get; init; }
