@@ -15,7 +15,7 @@ public class ProjectXTradeCopyManager : IDestinationManager
     private List<(string AtasOrderId, string ProjectXOrderId)> _orderMap = new();
     private ManagerState _state = ManagerState.Disabled;
 
-    private int? _projectXAccountId = null;
+    private long? _projectXAccountId = null;
     private string? _projectXContractId = null;
     private SemaphoreSlim _accountDetailsSemaphore = new(1);
     private decimal? _lastStoploss = null;
@@ -47,7 +47,7 @@ public class ProjectXTradeCopyManager : IDestinationManager
         return true; // Meh, browser connection no longer required
     }
 
-    public async Task<int> GetProjectXAccountId()
+    public async Task<long> GetProjectXAccountId()
     {
         if(_projectXAccountId != null) return _projectXAccountId.Value;
         
@@ -188,7 +188,7 @@ public class ProjectXTradeCopyManager : IDestinationManager
             }
 
             var accountId = await GetProjectXAccountId();
-            await _projectXClient.CancelOrder(accountId, int.Parse(orderMapItem.ProjectXOrderId));
+            await _projectXClient.CancelOrder(accountId, long.Parse(orderMapItem.ProjectXOrderId));
             
             await PublishInfoNotificationAsync(
                 "Order Cancelled",

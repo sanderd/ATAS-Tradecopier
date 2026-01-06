@@ -62,7 +62,8 @@ public class ProjectXClient : IProjectXClient, IDisposable
         return response!.Contracts;
     }
 
-    public async Task<int?> CreateLimitOrder(int accountId, string contractId, bool isLong, decimal orderPrice, int orderQuantity, CancellationToken cancellationToken = default)
+    public async Task<long?> CreateLimitOrder(long accountId, string contractId, bool isLong, decimal orderPrice,
+        int orderQuantity, CancellationToken cancellationToken = default)
     {
         var request = CreateRequest($"{_options.Value.ApiUrl}/api/Order/place", Method.Post);
         request.AddJsonBody(new
@@ -83,7 +84,8 @@ public class ProjectXClient : IProjectXClient, IDisposable
         return response?.OrderId;
     }
 
-    public async Task<int?> CreateMarketOrder(int accountId, string contractId, bool isLong, int orderQuantity, CancellationToken cancellationToken = default)
+    public async Task<long?> CreateMarketOrder(long accountId, string contractId, bool isLong, int orderQuantity,
+        CancellationToken cancellationToken = default)
     {
         var request = CreateRequest($"{_options.Value.ApiUrl}/api/Order/place", Method.Post);
         request.AddJsonBody(new
@@ -103,7 +105,8 @@ public class ProjectXClient : IProjectXClient, IDisposable
         return response?.OrderId;
     }
 
-    public async Task<int?> CreateStopOrder(int accountId, string contractId, bool isLong, decimal stopPrice, int orderQuantity, CancellationToken cancellationToken = default)
+    public async Task<long?> CreateStopOrder(long accountId, string contractId, bool isLong, decimal stopPrice,
+        int orderQuantity, CancellationToken cancellationToken = default)
     {
         var request = CreateRequest($"{_options.Value.ApiUrl}/api/Order/place", Method.Post);
         request.AddJsonBody(new
@@ -123,7 +126,7 @@ public class ProjectXClient : IProjectXClient, IDisposable
         return response?.OrderId;
     }
 
-    public async Task CloseContract(int accountId, string contractId, CancellationToken cancellationToken = default)
+    public async Task CloseContract(long accountId, string contractId, CancellationToken cancellationToken = default)
     {
         var request = CreateRequest($"{_options.Value.ApiUrl}/api/Position/closeContract", Method.Post);
         request.AddJsonBody(new
@@ -136,7 +139,7 @@ public class ProjectXClient : IProjectXClient, IDisposable
         //TODO: error handling
     }
 
-    public async Task<List<Order>> GetOpenOrders(int accountId, CancellationToken cancellationToken = default)
+    public async Task<List<Order>> GetOpenOrders(long accountId, CancellationToken cancellationToken = default)
     {
         var request = CreateRequest($"{_options.Value.ApiUrl}/api/Order/searchOpen", Method.Post);
         request.AddJsonBody(new
@@ -149,7 +152,7 @@ public class ProjectXClient : IProjectXClient, IDisposable
         return response!.Orders;
     }
 
-    public async Task CancelOrder(int accountId, int orderId, CancellationToken cancellationToken = default)
+    public async Task CancelOrder(long accountId, long orderId, CancellationToken cancellationToken = default)
     {
         var request = CreateRequest($"{_options.Value.ApiUrl}/api/Order/cancel", Method.Post);
         request.AddJsonBody(new
@@ -162,7 +165,8 @@ public class ProjectXClient : IProjectXClient, IDisposable
         // TODO: error handling
     }
 
-    public async Task SetStoploss(int positionId, decimal? stoploss, decimal? takeProfit, CancellationToken cancellationToken = default)
+    public async Task SetStoploss(long positionId, decimal? stoploss, decimal? takeProfit,
+        CancellationToken cancellationToken = default)
     {
         var request = CreateRequest($"{_options.Value.UserApiUrl}/Order/editStopLoss", Method.Post);
         request.AddJsonBody(new
@@ -175,7 +179,7 @@ public class ProjectXClient : IProjectXClient, IDisposable
         var result = await _client.PostAsync(request, cancellationToken);
     }
 
-    public async Task<List<Position>> GetPositions(int accountId, CancellationToken cancellationToken = default)
+    public async Task<List<Position>> GetPositions(long accountId, CancellationToken cancellationToken = default)
     {
         var request = CreateRequest($"{_options.Value.ApiUrl}/api/Position/searchOpen", Method.Post);
         request.AddJsonBody(new
