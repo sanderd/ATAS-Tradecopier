@@ -5,7 +5,7 @@ namespace sadnerd.io.ATAS.ProjectXApiClient;
 public record Account
 {
     [JsonPropertyName("id")]
-    public int Id { get; init; }
+    public long Id { get; init; }
     [JsonPropertyName("name")]
     public string Name { get; init; }
     [JsonPropertyName("balance")]

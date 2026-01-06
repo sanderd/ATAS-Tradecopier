@@ -5,5 +5,5 @@ namespace sadnerd.io.ATAS.ProjectXApiClient;
 public record CreateOrderResponse
 {
     [JsonPropertyName("orderId")] 
-    public int OrderId { get; init; }
+    public long OrderId { get; init; }
 }
